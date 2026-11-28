@@ -1,0 +1,45 @@
+name: Temp Single-File Win x64
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  single:
+    name: Publish single-file win-x64
+    runs-on: windows-latest
+    env:
+      DOTNET: dotnet
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      DOTNET_NOLOGO: 1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Publish single-file self-contained
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet publish PCL.Launcher/PCL.Launcher.csproj \
+            -c Release -r win-x64 -p:Platform=x64 \
+            --self-contained true \
+            -p:PublishSingleFile=true \
+            -p:IncludeNativeLibrariesForSelfExtract=true \
+            -p:EnableCompressionInSingleFile=true \
+            -p:DebugType=none \
+            -o dist/single
+          ls -la dist/single
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: PCL-singlefile-win-x64
+          path: dist/single/PCL.Launcher.exe
+          if-no-files-found: error
