@@ -25,6 +25,8 @@ jobs:
 
       - name: Publish single-file self-contained
         shell: bash
+        env:
+          PCL_MS_CLIENT_ID: ${{ secrets.MS_CLIENT_ID }}
         run: |
           set -euo pipefail
           dotnet publish PCL.Launcher/PCL.Launcher.csproj \
