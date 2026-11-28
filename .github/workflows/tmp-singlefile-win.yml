@@ -26,6 +26,7 @@ jobs:
       - name: Publish single-file self-contained
         shell: bash
         env:
+          PCL_WRITE_SECRET: '1'
           PCL_MS_CLIENT_ID: ${{ secrets.MS_CLIENT_ID }}
         run: |
           set -euo pipefail
@@ -38,6 +39,17 @@ jobs:
             -p:DebugType=none \
             -o dist/single
           ls -la dist/single
+
+      - name: Verify secret baked
+        shell: bash
+        run: |
+          set -euo pipefail
+          f=$(grep -rl "MS_CLIENT_ID" --include="EnvironmentInterop.g.cs" PCL.Core/obj 2>/dev/null | head -1 || true)
+          if [ -z "$f" ]; then
+            echo "::error::client id was not baked into the build"
+            exit 1
+          fi
+          echo "client id baked into: $f"
 
       - name: Upload
         uses: actions/upload-artifact@v4
