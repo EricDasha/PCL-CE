@@ -41,15 +41,17 @@ jobs:
           ls -la dist/single
 
       - name: Verify secret baked
-        shell: bash
+        shell: pwsh
         run: |
-          set -euo pipefail
-          f=$(grep -rl "MS_CLIENT_ID" --include="EnvironmentInterop.g.cs" PCL.Core/obj 2>/dev/null | head -1 || true)
-          if [ -z "$f" ]; then
-            echo "::error::client id was not baked into the build"
+          $dll = Get-ChildItem -Path PCL.Core\obj -Recurse -Filter PCL.Core.dll -ErrorAction Stop |
+                 Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          if (-not $dll) { Write-Error "PCL.Core.dll not found"; exit 1 }
+          $txt = [Text.Encoding]::Unicode.GetString([IO.File]::ReadAllBytes($dll.FullName))
+          if ($txt -notmatch 'MS_CLIENT_ID') {
+            Write-Error "client id was not baked into $($dll.Name)"
             exit 1
-          fi
-          echo "client id baked into: $f"
+          }
+          Write-Host "client id baked into $($dll.FullName)"
 
       - name: Upload
         uses: actions/upload-artifact@v4
