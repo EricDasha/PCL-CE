@@ -1637,7 +1637,6 @@
     <sys:String x:Key="Launch.Account.Profile.Error.Read">Failed to read profile list.</sys:String>
     <sys:String x:Key="Launch.Account.Profile.Error.Write">Failed to write profile list.</sys:String>
     <sys:String x:Key="Launch.Account.Profile.ImportExport">Import / Export</sys:String>
-    <sys:String x:Key="Launch.Account.Profile.RequireMicrosoftHint">A Microsoft profile is required to create profiles using other login types</sys:String>
     <sys:String x:Key="Launch.Account.Profile.Saved">Profile saved!</sys:String>
     <sys:String x:Key="Launch.Account.Profile.SelectHint">Select a profile before launching the game</sys:String>
     <sys:String x:Key="Launch.Account.Profile.Uuid.ChangeTitle">Change UUID for profile {0}</sys:String>
@@ -2398,8 +2397,6 @@
 
     <!-- Region -->
 
-    <sys:String x:Key="Region.Feature.Restricted">Minecraft downloads, repairs, and modpack installation are unavailable in your country or region.</sys:String>
-    <sys:String x:Key="Region.Feature.Unknown">Could not determine region info. Minecraft downloads, repairs, and modpack installation are temporarily unavailable.</sys:String>
     <!-- Select -->
 
     <sys:String x:Key="Select.Error.OperationFailed">An instance selection operation failed. See the details below.</sys:String>

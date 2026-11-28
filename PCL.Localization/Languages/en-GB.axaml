@@ -1576,7 +1576,6 @@
     <sys:String x:Key="Launch.Account.Profile.Create">New profile</sys:String>
     <sys:String x:Key="Launch.Account.Profile.Create.SelectAuthType.Title">New profile - Select login type</sys:String>
     <sys:String x:Key="Launch.Account.Profile.CreateAndSelectHint">Create and select a profile before launching the game</sys:String>
-    <sys:String x:Key="Launch.Account.Profile.RequireMicrosoftHint">A Microsoft profile is required to create profiles using other login types</sys:String>
     <sys:String x:Key="Launch.Account.Profile.Created">Profile created!</sys:String>
     <sys:String x:Key="Launch.Account.Profile.Delete">Delete profile</sys:String>
     <sys:String x:Key="Launch.Account.Profile.DeleteConfirm.Message">You are about to delete this profile. This action cannot be undone.&#xA;Are you sure you want to continue?</sys:String>
@@ -3797,8 +3796,6 @@
     <sys:String x:Key="Main.April.Hint2">See that little white flag in the bottom right?</sys:String>
     <sys:String x:Key="Main.April.Hint3">Might I suggest clicking the little white flag in the bottom right to surrender.jpg</sys:String>
     <sys:String x:Key="Main.April.Hint4">The little white flag in the bottom right will always be waiting for you…</sys:String>
-    <sys:String x:Key="Region.Feature.Restricted">Minecraft downloads, repairs, and modpack installation are unavailable in your country or region.</sys:String>
-    <sys:String x:Key="Region.Feature.Unknown">Could not determine region info. Minecraft downloads, repairs, and modpack installation are temporarily unavailable.</sys:String>
     <sys:String x:Key="Setup.GameManage.Download.FileConnections">Max connections per file</sys:String>
     <sys:String x:Key="Setup.GameManage.Download.FileConnections.ToolTip">The most connections a large file may use at once. A higher value can help sources that cap each connection, but may also trigger source throttling.</sys:String>
     <sys:String x:Key="Setup.GameManage.Download.HttpProtocol">File download protocol</sys:String>

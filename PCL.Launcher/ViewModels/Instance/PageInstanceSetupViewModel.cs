@@ -685,22 +685,13 @@ public partial class PageInstanceSetupViewModel : ViewModelBase
             ThreadPriority.BelowNormal);
     }
 
+    /// <summary>
+    ///     是否允许创建微软验证以外的档案。
+    ///     上游版本要求先完成一次正版验证，本项目已解除该限制，恒为 true。
+    /// </summary>
     public static bool CanCreateOtherProfile()
     {
-#if DEBUG || DEBUGCI
         return true;
-#else
-        try
-        {
-            return ProfileService.HasMicrosoftProfile
-                   || (Lang.IsFeaturesUnrestricted && ProfileService.Profiles.Count > 0)
-                   || !NetworkHelper.IsNetworkAvailable();
-        }
-        catch
-        {
-            return false;
-        }
-#endif
     }
 
     public async Task<bool> ApplyRendererAsync(int index)
