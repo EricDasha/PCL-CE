@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   single:
@@ -57,3 +57,12 @@ jobs:
           name: PCL-singlefile-win-x64
           path: dist/single/PCL.Launcher.exe
           if-no-files-found: error
+
+      - name: Publish to release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cp dist/single/PCL.Launcher.exe dist/single/PCL2_CE_2.15.1_x64_patched.exe
+          gh release upload v2.15.1-patched dist/single/PCL2_CE_2.15.1_x64_patched.exe --clobber
